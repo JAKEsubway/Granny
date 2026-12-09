@@ -13,7 +13,7 @@ public class pressFueltankButton : MonoBehaviour
 	{
 		if (!((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled)
 		{
-			if (Input.GetKey(KeyCode.F))
+			if (MobileInput.GetKey(KeyCode.F))
 			{
 				((fillingFuel)fillFuelScriptHolder.GetComponent(typeof(fillingFuel))).playerHoldButton = true;
 			}

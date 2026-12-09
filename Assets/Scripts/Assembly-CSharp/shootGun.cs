@@ -46,7 +46,7 @@ public class shootGun : MonoBehaviour
 
 	public virtual void Update()
 	{
-		if (Input.GetMouseButtonDown(0) && !((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled && ((PickUp)ammoCheckHolder.GetComponent(typeof(PickUp))).oldShotgunLoaded)
+		if (MobileInput.GetMouseButtonDown(0) && !((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled && ((PickUp)ammoCheckHolder.GetComponent(typeof(PickUp))).oldShotgunLoaded)
 		{
 			shooting = true;
 		}

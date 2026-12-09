@@ -8,7 +8,7 @@ public class placePlankaHole : MonoBehaviour
 
 	public virtual void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.F))
+		if (MobileInput.GetKeyDown(KeyCode.F))
 		{
 			((PickUp)handHolder.GetComponent(typeof(PickUp))).placeObject = true;
 		}

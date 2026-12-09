@@ -125,7 +125,7 @@ public class openDoors : MonoBehaviour
 
 	public virtual void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.E) && !((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled && (bool)openDoorButton)
+		if (MobileInput.GetKeyDown(KeyCode.E) && !((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled && (bool)openDoorButton)
 		{
 			openTheDoor = true;
 			playSound = false;

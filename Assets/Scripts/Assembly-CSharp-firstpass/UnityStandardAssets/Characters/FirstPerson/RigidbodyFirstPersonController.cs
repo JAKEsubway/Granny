@@ -54,7 +54,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
 					{
 						CurrentTargetSpeed = ForwardSpeed;
 					}
-					if (Input.GetKey(RunKey))
+					if (MobileInput.GetKey(RunKey))
 					{
 						CurrentTargetSpeed *= RunMultiplier;
 						m_Running = true;

@@ -35,7 +35,7 @@ public class ShootArrow : MonoBehaviour
 
 	public virtual void Update()
 	{
-		if (Input.GetMouseButtonDown(0) && !((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled && laddad.activeSelf)
+		if (MobileInput.GetMouseButtonDown(0) && !((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled && laddad.activeSelf)
 		{
 			shooting = true;
 		}

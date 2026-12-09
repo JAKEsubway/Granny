@@ -15,7 +15,7 @@ public class vevaBrunnsVev : MonoBehaviour
 	{
 		if (!((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled)
 		{
-			if (Input.GetKey(KeyCode.F))
+			if (MobileInput.GetKey(KeyCode.F))
 			{
 				((playerVevar)brunnsVevScriptHolder.GetComponent(typeof(playerVevar))).playerHoldButton = true;
 				return;

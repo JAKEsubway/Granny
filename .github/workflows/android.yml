@@ -1,0 +1,55 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ mobile-port ]
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h
+
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      # Unity 2018.2 IL2CPP needs NDK r16b (not bundled with 2018 editors)
+      - name: Download Android NDK r16b
+        run: |
+          mkdir -p ndk
+          curl -sSL -o ndk.zip https://dl.google.com/android/repository/android-ndk-r16b-linux-x86_64.zip
+          unzip -q ndk.zip -d ndk
+          rm ndk.zip
+          ls ndk
+
+      # The committed Library/ was made on Windows; let the Linux editor reimport cleanly
+      - name: Clean editor cache
+        run: rm -rf Library obj .vs
+
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          GRANNY_NDK: /github/workspace/ndk/android-ndk-r16b
+        with:
+          unityVersion: 2018.2.19f1
+          targetPlatform: Android
+          buildMethod: MobileBuild.BuildAndroid
+          androidExportType: androidPackage
+          allowDirtyBuild: true
+
+      - name: Find APK
+        run: find build -name '*.apk' -exec ls -la {} \;
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Granny-android-arm64-armv7
+          path: build/Android/*.apk
+          if-no-files-found: error

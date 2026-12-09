@@ -21,11 +21,11 @@ public class ExampleWheelController : MonoBehaviour
 
 	private void Update()
 	{
-		if (Input.GetKey(KeyCode.UpArrow))
+		if (MobileInput.GetKey(KeyCode.UpArrow))
 		{
 			m_Rigidbody.AddRelativeTorque(new Vector3(-1f * acceleration, 0f, 0f), ForceMode.Acceleration);
 		}
-		else if (Input.GetKey(KeyCode.DownArrow))
+		else if (MobileInput.GetKey(KeyCode.DownArrow))
 		{
 			m_Rigidbody.AddRelativeTorque(new Vector3(1f * acceleration, 0f, 0f), ForceMode.Acceleration);
 		}

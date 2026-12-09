@@ -569,14 +569,14 @@ public class PickUp : MonoBehaviour
 
 	public virtual void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.E))
+		if (MobileInput.GetKeyDown(KeyCode.E))
 		{
 			if (!((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled && readyPickUp)
 			{
 				pickUp = true;
 			}
 		}
-		else if (Input.GetKeyDown(KeyCode.Space) && !((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled && dropObjectButton.activeSelf)
+		else if (MobileInput.GetKeyDown(KeyCode.Space) && !((FirstPersonController_Egen)player.GetComponent(typeof(FirstPersonController_Egen))).menuEnabled && dropObjectButton.activeSelf)
 		{
 			dropObject = true;
 		}

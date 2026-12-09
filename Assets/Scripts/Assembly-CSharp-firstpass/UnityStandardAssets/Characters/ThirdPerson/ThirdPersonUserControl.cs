@@ -41,7 +41,7 @@ namespace UnityStandardAssets.Characters.ThirdPerson
 		{
 			float axis = CrossPlatformInputManager.GetAxis("Horizontal");
 			float axis2 = CrossPlatformInputManager.GetAxis("Vertical");
-			bool key = Input.GetKey(KeyCode.C);
+			bool key = MobileInput.GetKey(KeyCode.C);
 			if (m_Cam != null)
 			{
 				m_CamForward = Vector3.Scale(m_Cam.forward, new Vector3(1f, 0f, 1f)).normalized;
@@ -51,7 +51,7 @@ namespace UnityStandardAssets.Characters.ThirdPerson
 			{
 				m_Move = axis2 * Vector3.forward + axis * Vector3.right;
 			}
-			if (Input.GetKey(KeyCode.LeftShift))
+			if (MobileInput.GetKey(KeyCode.LeftShift))
 			{
 				m_Move *= 0.5f;
 			}

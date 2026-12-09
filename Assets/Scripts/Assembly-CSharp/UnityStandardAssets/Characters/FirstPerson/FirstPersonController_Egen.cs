@@ -154,11 +154,11 @@ namespace UnityStandardAssets.Characters.FirstPerson
 			m_PreviouslyGrounded = m_CharacterController.isGrounded;
 			if (!playerGetCaught)
 			{
-				if (!menuEnabled && Input.GetKeyDown(KeyCode.C) && !playerInhole)
+				if (!menuEnabled && MobileInput.GetKeyDown(KeyCode.C) && !playerInhole)
 				{
 					((playerCrawl)crouchHolder.GetComponent(typeof(playerCrawl))).crouching();
 				}
-				if (Input.GetKeyDown(KeyCode.Escape) && !menuEnabled)
+				if (MobileInput.GetKeyDown(KeyCode.Escape) && !menuEnabled)
 				{
 					inGameOptionMenu.SetActive(true);
 					Time.timeScale = 0f;
@@ -302,10 +302,10 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
 		private void GetInput(out float speed)
 		{
-			float axis = CrossPlatformInputManager.GetAxis("Horizontal");
-			float axis2 = CrossPlatformInputManager.GetAxis("Vertical");
+			float axis = CrossPlatformInputManager.GetAxis("Horizontal") + MobileInput.Move.x;
+			float axis2 = CrossPlatformInputManager.GetAxis("Vertical") + MobileInput.Move.y;
 			bool isWalking = m_IsWalking;
-			m_IsWalking = !Input.GetKey(KeyCode.LeftShift);
+			m_IsWalking = !MobileInput.GetKey(KeyCode.LeftShift);
 			speed = ((!m_IsWalking) ? m_RunSpeed : m_WalkSpeed);
 			m_Input = new Vector2(axis, axis2);
 			if (m_Input.sqrMagnitude > 1f)

@@ -12,7 +12,7 @@ public class startTheCar : MonoBehaviour
 
 	public virtual void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.E))
+		if (MobileInput.GetKeyDown(KeyCode.E))
 		{
 			((checkTheCar)gameController.GetComponent(typeof(checkTheCar))).startCar();
 		}

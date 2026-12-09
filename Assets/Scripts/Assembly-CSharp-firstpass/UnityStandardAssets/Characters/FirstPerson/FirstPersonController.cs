@@ -215,7 +215,7 @@ namespace UnityStandardAssets.Characters.FirstPerson
 			float axis = CrossPlatformInputManager.GetAxis("Horizontal");
 			float axis2 = CrossPlatformInputManager.GetAxis("Vertical");
 			bool isWalking = m_IsWalking;
-			m_IsWalking = !Input.GetKey(KeyCode.LeftShift);
+			m_IsWalking = !MobileInput.GetKey(KeyCode.LeftShift);
 			speed = ((!m_IsWalking) ? m_RunSpeed : m_WalkSpeed);
 			m_Input = new Vector2(axis, axis2);
 			if (m_Input.sqrMagnitude > 1f)

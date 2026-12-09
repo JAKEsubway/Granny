@@ -37,8 +37,8 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
 		public void LookRotation(Transform character, Transform camera)
 		{
-			float y = CrossPlatformInputManager.GetAxis("Mouse X") * XSensitivity;
-			float num = CrossPlatformInputManager.GetAxis("Mouse Y") * YSensitivity;
+			float y = (MobileInput.HwAxis("Mouse X") + MobileInput.Look.x) * XSensitivity;
+			float num = (MobileInput.HwAxis("Mouse Y") + MobileInput.Look.y) * YSensitivity;
 			m_CharacterTargetRot *= Quaternion.Euler(0f, y, 0f);
 			m_CameraTargetRot *= Quaternion.Euler(0f - num, 0f, 0f);
 			if (clampVerticalRotation)
@@ -78,11 +78,11 @@ namespace UnityStandardAssets.Characters.FirstPerson
 
 		private void InternalLockUpdate()
 		{
-			if (Input.GetKeyUp(KeyCode.Escape))
+			if (MobileInput.GetKeyUp(KeyCode.Escape))
 			{
 				m_cursorIsLocked = false;
 			}
-			else if (Input.GetMouseButtonUp(0))
+			else if (MobileInput.GetMouseButtonUp(0))
 			{
 				m_cursorIsLocked = true;
 			}

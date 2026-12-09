@@ -47,6 +47,12 @@ public class SteamManager : MonoBehaviour
 			return;
 		}
 		s_instance = this;
+#if !UNITY_STANDALONE || UNITY_EDITOR
+		// Mobile build: no Steam client on Android/iOS, keep the game running without it.
+		m_bInitialized = false;
+		return;
+#endif
+#pragma warning disable 0162
 		if (s_EverInialized)
 		{
 			throw new Exception("Tried to Initialize the SteamAPI twice in one session!");

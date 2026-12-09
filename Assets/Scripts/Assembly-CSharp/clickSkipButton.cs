@@ -11,7 +11,7 @@ public class clickSkipButton : MonoBehaviour
 
 	public void Update()
 	{
-		if (Input.GetKeyDown(KeyCode.Escape) && !buttonPressed)
+		if (MobileInput.GetKeyDown(KeyCode.Escape) && !buttonPressed)
 		{
 			buttonPressed = true;
 			blackLoadingScreen.SetActive(true);
