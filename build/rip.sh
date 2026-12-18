@@ -4,7 +4,7 @@ set -x
 W=$GITHUB_WORKSPACE
 export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
 gh release download -R AssetRipper/AssetRipper -p '*linux_x64*' -D /tmp/ar
-cd /tmp/ar && unzip -q -o ./*.zip; ls -la /tmp/ar
+cd /tmp/ar && for f in ./*; do case "$f" in *.zip) unzip -q -o "$f";; *.tar.*) tar xf "$f";; esac; done; ls -laR /tmp/ar | head -40
 EXE=$(find /tmp/ar -type f -name 'AssetRipper.GUI.Free' | head -1)
 chmod +x "$EXE"
 cd "$(dirname "$EXE")"
