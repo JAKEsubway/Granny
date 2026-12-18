@@ -1,0 +1,59 @@
+name: Build Granny 1.0 arm64 APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [granny10-arm64]
+    paths: ['.github/build.trigger', '.github/workflows/build.yml', 'build/**']
+permissions:
+  contents: write
+env:
+  UNITY_IMAGE: unityci/editor:ubuntu-2018.4.36f1-android-3
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - name: Get ripped project
+        run: |
+          git clone -q --depth 1 -b granny10-arm64-rip "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rip
+          mkdir -p work && cp -r /tmp/rip/Project work/Project
+          mkdir -p work/Project/Assets/Editor && cp build/BuildArm64.cs work/Project/Assets/Editor/
+          [ -d build/overlay ] && cp -r build/overlay/. work/Project/ || true
+          [ -f build/prepare.sh ] && bash build/prepare.sh work/Project || true
+      - name: Unity build
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          set +e
+          if [ -z "$UNITY_LICENSE" ]; then echo "NO_LICENSE_SECRET" > work/unity.log; exit 0; fi
+          printf '%s' "$UNITY_LICENSE" > work/lic.ulf
+          docker run --rm -v "$PWD/work:/work" -w /work $UNITY_IMAGE bash -c '
+            mkdir -p /root/.local/share/unity3d/Unity && cp /work/lic.ulf /root/.local/share/unity3d/Unity/Unity_lic.ulf
+            env | grep -i -E "android|java|unity" > /work/env.txt
+            ls /opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer >> /work/env.txt 2>&1
+            unity-editor -batchmode -nographics -quit -buildTarget Android -projectPath /work/Project \
+              -executeMethod BuildArm64.Build -logFile /work/unity.log
+            echo "EXIT=$?" >> /work/unity.log'
+          rm -f work/lic.ulf
+          ls -la work/out || true
+      - name: Publish log (+APK) to granny10-arm64-out
+        if: always()
+        run: |
+          rm -f work/lic.ulf
+          mkdir /tmp/o && cd /tmp/o && git init -q -b granny10-arm64-out
+          cp $GITHUB_WORKSPACE/work/unity.log $GITHUB_WORKSPACE/work/env.txt . 2>/dev/null
+          grep -nE "error CS|Error|Exception|\[BuildArm64\]|EXIT=" unity.log | head -400 > errors.txt || true
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A && git commit -qm "build log run ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:granny10-arm64-out
+      - name: Release APK
+        if: success()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          APK=$(ls work/out/*.apk 2>/dev/null | head -1)
+          [ -z "$APK" ] && exit 0
+          gh release delete granny10-arm64 -R ${{ github.repository }} -y --cleanup-tag || true
+          gh release create granny10-arm64 "$APK" -R ${{ github.repository }} --target granny10-arm64 \
+            -t "Granny 1.0 arm64 (build ${{ github.run_number }})" -n "Granny 1.0 rebuilt with Unity 2018.4 IL2CPP, arm64-v8a + armeabi-v7a."

@@ -28,10 +28,10 @@ public static class BuildArm64
         PlayerSettings.allowedAutorotateToPortrait = false;
         PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
         EditorUserBuildSettings.androidBuildSystem = AndroidBuildSystem.Gradle;
+        SetupAndroidTools();
 
-        string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
-        if (scenes.Length == 0)
-            scenes = Directory.GetFiles("Assets", "*.unity", SearchOption.AllDirectories).OrderBy(p => p).ToArray();
+        string[] scenes = { "Assets/1_Scenes/Menu.unity", "Assets/1_Scenes/Scene.unity", "Assets/1_Scenes/EndScene.unity" };
+        EditorBuildSettings.scenes = scenes.Select(x => new EditorBuildSettingsScene(x, true)).ToArray();
         Debug.Log("[BuildArm64] scenes: " + string.Join(", ", scenes));
 
         Directory.CreateDirectory("../out");
@@ -42,5 +42,24 @@ public static class BuildArm64
                 if (m.type == LogType.Error || m.type == LogType.Exception)
                     Debug.Log("[BuildArm64][ERR] " + m.content);
         EditorApplication.Exit(r.summary.result == BuildResult.Succeeded ? 0 : 1);
+    }
+
+    static string FirstDir(params string[] c)
+    {
+        foreach (var d in c) if (!string.IsNullOrEmpty(d) && Directory.Exists(d)) return d;
+        return null;
+    }
+
+    static void SetupAndroidTools()
+    {
+        string pe = Path.Combine(EditorApplication.applicationContentsPath, "PlaybackEngines/AndroidPlayer");
+        string sdk = FirstDir(Path.Combine(pe, "SDK"), Environment.GetEnvironmentVariable("ANDROID_SDK_ROOT"), Environment.GetEnvironmentVariable("ANDROID_HOME"));
+        string ndk = FirstDir(Path.Combine(pe, "NDK"), Environment.GetEnvironmentVariable("ANDROID_NDK_HOME"));
+        string jdk = FirstDir(Path.Combine(pe, "OpenJDK"), Environment.GetEnvironmentVariable("JAVA_HOME"));
+        Debug.Log("[BuildArm64] sdk=" + sdk + " ndk=" + ndk + " jdk=" + jdk);
+        if (sdk != null) EditorPrefs.SetString("AndroidSdkRoot", sdk);
+        if (ndk != null) EditorPrefs.SetString("AndroidNdkRoot", ndk);
+        if (ndk != null) EditorPrefs.SetString("AndroidNdkRootR16b", ndk);
+        if (jdk != null) EditorPrefs.SetString("JdkPath", jdk);
     }
 }
