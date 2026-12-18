@@ -1,0 +1,127 @@
++ W=/home/runner/work/Granny/Granny
++ export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
++ DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
++ gh release download -R AssetRipper/AssetRipper -p '*linux_x64*' -D /tmp/ar
++ cd /tmp/ar
++ for f in ./*
++ case "$f" in
++ tar xf ./AssetRipper_linux_x64.tar.xz
++ ls -laR /tmp/ar
++ head -40
+/tmp/ar:
+total 177060
+drwxr-xr-x  2 runner runner      4096 Dec 18 07:39 .
+drwxrwxrwt 13 root   root        4096 Dec 18 07:39 ..
+-rwxr-xr-x  1 runner runner 143583120 Aug 24 18:43 AssetRipper.GUI.Free
+-rw-r--r--  1 runner runner  30834604 Dec 18 07:39 AssetRipper_linux_x64.tar.xz
+-rw-r--r--  1 runner runner        29 Aug 24 18:43 compile_time.txt
+-rwxr--r--  1 runner runner   6874138 Dec 14  2023 libcapstone.so
+++ find /tmp/ar -type f -name AssetRipper.GUI.Free
+++ head -1
++ EXE=/tmp/ar/AssetRipper.GUI.Free
++ chmod +x /tmp/ar/AssetRipper.GUI.Free
+++ dirname /tmp/ar/AssetRipper.GUI.Free
++ cd /tmp/ar
++ UP=0
++ nohup /tmp/ar/AssetRipper.GUI.Free --port 8999 --headless
+++ seq 90
++ for i in $(seq 90)
++ curl -s -o /dev/null http://127.0.0.1:8999/
++ sleep 2
++ for i in $(seq 90)
++ curl -s -o /dev/null http://127.0.0.1:8999/
++ UP=1
++ break
++ echo 'server up=1'
+server up=1
++ cat /tmp/ar.log
++ head -50
+                       _   _____  _                       
+    /\                | | |  __ \(_)                      
+   /  \   ___ ___  ___| |_| |__) |_ _ __  _ __   ___ _ __ 
+  / /\ \ / __/ __|/ _ \ __|  _  /| | '_ \| '_ \ / _ \ '__|
+ / ____ \\__ \__ \  __/ |_| | \ \| | |_) | |_) |  __/ |   
+/_/    \_\___/___/\___|\__|_|  \_\_| .__/| .__/ \___|_|   
+                                   | |   | |              
+                                   |_|   |_|              
+
+In a moment, a line will appear: "Now listening on:" followed by a url.
+Open that url in any web browser to access the AssetRipper user interface.
+
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://127.0.0.1:8999
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /tmp/ar
++ B=http://127.0.0.1:8999
++ curl -s -X POST http://127.0.0.1:8999/Settings/Update -d ScriptExportMode=DllExportWithRenaming -d EnableStaticMeshSeparation=on -d PreferOriginalTextureExtension=on -o /dev/null -w 'settings %{http_code}\n'
+settings 302
++ curl -s -X POST http://127.0.0.1:8999/LoadFile --data-urlencode Path=/home/runner/work/Granny/Granny/source/v1_0_Granny.apk -o /dev/null -w 'load %{http_code}\n' --max-time 3000
+load 302
++ mkdir -p /tmp/out
++ curl -s -X POST http://127.0.0.1:8999/Export/UnityProject --data-urlencode Path=/tmp/out -o /dev/null -w 'export %{http_code}\n' --max-time 5000
+export 302
++ find /tmp/out -maxdepth 3
++ head -30
+/tmp/out
+/tmp/out/AuxiliaryFiles
+/tmp/out/AuxiliaryFiles/path_id_map.json
+/tmp/out/AuxiliaryFiles/GameAssemblies
+/tmp/out/AuxiliaryFiles/GameAssemblies/UnityEngine.UI.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/mscorlib.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Assembly-UnityScript-firstpass.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Mono.Security.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/UnityStore.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Assembly-UnityScript.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Apple.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/UnityEngine.Analytics.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/winrt.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/UnityEngine.Advertisements.Android.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/UnityEngine.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Assembly-CSharp-firstpass.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/System.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/UnityScript.Lang.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/ChannelPurchase.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Stores.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Security.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Tizen.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/System.Runtime.CompilerServices.Unsafe.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Boo.Lang.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/UnityEngine.Networking.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/Purchasing.Common.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/FacebookStore.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/UnityEngine.Purchasing.dll
+/tmp/out/AuxiliaryFiles/GameAssemblies/System.Core.dll
++ du -sh /tmp/out
+59M	/tmp/out
++ dotnet tool install -g ilspycmd
+You can invoke the tool using the following command: ilspycmd
+Tool 'ilspycmd' (version '11.3.0.10298') was successfully installed.
++ export PATH=/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/runner/.dotnet/tools
++ PATH=/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/home/runner/.dotnet/tools
++ mkdir -p /tmp/ref /tmp/apk
++ unzip -q -o /home/runner/work/Granny/Granny/source/v1_0_Granny.apk 'assets/bin/Data/Managed/*' -d /tmp/apk
++ for d in Assembly-UnityScript Assembly-CSharp Assembly-CSharp-firstpass Assembly-UnityScript-firstpass
++ ilspycmd -p -o /tmp/ref/Assembly-UnityScript /tmp/apk/assets/bin/Data/Managed/Assembly-UnityScript.dll -r /tmp/apk/assets/bin/Data/Managed
++ for d in Assembly-UnityScript Assembly-CSharp Assembly-CSharp-firstpass Assembly-UnityScript-firstpass
++ ilspycmd -p -o /tmp/ref/Assembly-CSharp /tmp/apk/assets/bin/Data/Managed/Assembly-CSharp.dll -r /tmp/apk/assets/bin/Data/Managed
++ for d in Assembly-UnityScript Assembly-CSharp Assembly-CSharp-firstpass Assembly-UnityScript-firstpass
++ ilspycmd -p -o /tmp/ref/Assembly-CSharp-firstpass /tmp/apk/assets/bin/Data/Managed/Assembly-CSharp-firstpass.dll -r /tmp/apk/assets/bin/Data/Managed
++ for d in Assembly-UnityScript Assembly-CSharp Assembly-CSharp-firstpass Assembly-UnityScript-firstpass
++ ilspycmd -p -o /tmp/ref/Assembly-UnityScript-firstpass /tmp/apk/assets/bin/Data/Managed/Assembly-UnityScript-firstpass.dll -r /tmp/apk/assets/bin/Data/Managed
++ mkdir /tmp/rip
++ cd /tmp/rip
++ git init -q -b granny10-arm64-rip
+++ find /tmp/out -maxdepth 3 -type d -name ExportedProject
+++ head -1
++ P=/tmp/out/ExportedProject
++ '[' -n /tmp/out/ExportedProject ']'
++ cp -r /tmp/out/ExportedProject Project
++ cp -r /tmp/ref DecompiledReference
++ cp /tmp/ar.log .
++ find /tmp/ar -name '*.log' -exec cp '{}' . ';'
++ find . -type f -size +95M -print -delete

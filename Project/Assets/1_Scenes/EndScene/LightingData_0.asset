@@ -1,0 +1,181 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1120 &112000000
+LightingDataAsset:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: LightingData
+  m_Lightmaps:
+  - serializedVersion: 2
+    m_Lightmap: {fileID: 2800000, guid: 58cdc1aa66f94864aa896c59cf19ebe3, type: 2}
+    m_DirLightmap: {fileID: 0}
+    m_ShadowMask: {fileID: 0}
+  - serializedVersion: 2
+    m_Lightmap: {fileID: 2800000, guid: 169c3263c1e458c48933c292ca5715c7, type: 2}
+    m_DirLightmap: {fileID: 0}
+    m_ShadowMask: {fileID: 0}
+  m_LightProbes: {fileID: 25800000, guid: 6aa932cd7dc27094ea08c0029e1c9ab6, type: 2}
+  m_LightmapsMode: 0
+  m_BakedAmbientProbeInLinear:
+    sh[ 0]: 0.18373282
+    sh[ 1]: -0.0050984216
+    sh[ 2]: 0.0031492114
+    sh[ 3]: 0.013015174
+    sh[ 4]: 0.010131093
+    sh[ 5]: 0.0024510059
+    sh[ 6]: 0.0056654504
+    sh[ 7]: 0.009377811
+    sh[ 8]: 0.03501573
+    sh[ 9]: 0.22913866
+    sh[10]: 0.04113391
+    sh[11]: 0.004948832
+    sh[12]: 0.020456035
+    sh[13]: 0.016127028
+    sh[14]: 0.003901801
+    sh[15]: 0.0075087994
+    sh[16]: 0.013580846
+    sh[17]: 0.04867733
+    sh[18]: 0.3047143
+    sh[19]: 0.12335946
+    sh[20]: 0.00847315
+    sh[21]: 0.0350107
+    sh[22]: 0.028630277
+    sh[23]: 0.006927481
+    sh[24]: 0.0076287985
+    sh[25]: 0.01934518
+    sh[26]: 0.060301006
+  m_LightmappedRendererData:
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.04330192, y: 0.04330192, z: -0.00016914813, w: 0.896193}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.04330192, y: 0.04330192, z: 0.90803397, w: 0.087721474}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.29824254, y: 0.29824254, z: -0.0011650099, w: 0.29762238}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.078125, y: 0.078125, z: 0.9082031, w: 0}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.29824254, y: 0.29824254, z: 0.6043037, w: -0.0011650099}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.04330192, y: 0.04330192, z: 0.90803397, w: 0.13452172}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.29824254, y: 0.29824254, z: 0.30156937, w: -0.0011650099}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 0
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 1.0018678, y: 1.0018678, z: 0, w: 0}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.29824254, y: 0.29824254, z: -0.0011650099, w: -0.0011650099}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.04330192, y: 0.04330192, z: 0.90803397, w: 0.18132196}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.04330192, y: 0.04330192, z: 0.90803397, w: 0.2281222}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  - uvMesh: {fileID: 4300000, guid: 4f2ee992ed93e4147a447b92c2b9d4b9, type: 2}
+    terrainDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    terrainChunkDynamicUVST: {x: 0, y: 0, z: 0, w: 0}
+    lightmapIndex: 1
+    lightmapIndexDynamic: 65535
+    lightmapST: {x: 0.29824254, y: 0.29824254, z: -0.0011650099, w: 0.59640974}
+    lightmapSTDynamic: {x: 1, y: 1, z: 0, w: 0}
+  m_LightmappedRendererDataIDs:
+  - targetObject: 185
+    targetPrefab: 0
+  - targetObject: 187
+    targetPrefab: 0
+  - targetObject: 188
+    targetPrefab: 0
+  - targetObject: 190
+    targetPrefab: 0
+  - targetObject: 191
+    targetPrefab: 0
+  - targetObject: 192
+    targetPrefab: 0
+  - targetObject: 194
+    targetPrefab: 0
+  - targetObject: 195
+    targetPrefab: 0
+  - targetObject: 196
+    targetPrefab: 0
+  - targetObject: 197
+    targetPrefab: 0
+  - targetObject: 199
+    targetPrefab: 0
+  - targetObject: 200
+    targetPrefab: 0
+  m_EnlightenSceneMapping:
+    m_Renderers: []
+    m_Systems: []
+    m_Probesets: []
+    m_SystemAtlases: []
+    m_TerrainChunks: []
+  m_EnlightenSceneMappingRendererIDs: []
+  m_Lights:
+  - targetObject: 221
+    targetPrefab: 0
+  - targetObject: 222
+    targetPrefab: 0
+  m_LightBakingOutputs:
+  - probeOcclusionLightIndex: 1
+    occlusionMaskChannel: -1
+    lightmappingMask: 131074
+  - probeOcclusionLightIndex: 0
+    occlusionMaskChannel: -1
+    lightmappingMask: 131074
+  m_BakedReflectionProbeCubemaps: []
+  m_BakedReflectionProbes: []
+  m_EnlightenData: 556e69747946530000000006352e782e7800352e362e3366310000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  m_EnlightenDataVersion: 112

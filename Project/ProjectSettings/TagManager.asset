@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - Maniac
+  - momRivHand
+  - sword
+  - noiseobject
+  - bedPlayer
+  - golv
+  - gameController
+  - mainLight
+  - player
+  - siren
+  - innerdoorClosed
+  - innerdoorOpen
+  - innerdoorLocked
+  - granny
+  - smalldoorOpen
+  - smalldoorClosed
+  - vitrindoorRopen
+  - vitrindoorLclosed
+  - vitrindoorLopen
+  - vitrindoorRclosed
+  - vitrindoorVRLclosed
+  - vitrindoorVRLopen
+  - vitrindoorVRRclosed
+  - vitrindoorVRRopen
+  - kylOpen
+  - kylClosed
+  - kitchenDoor1Closed
+  - kitchenDoor1Open
+  - kitchenDoor2Open
+  - kitchenDoor2Closed
+  - loda1Open
+  - loda1Closed
+  - loda2Open
+  - loda2Closed
+  - garde1Open
+  - garde1Closed
+  - beartrap
+  - exitdoor
+  - bluekabel
+  - avbitare
+  - hammer
+  - bluekabelcellar
+  - BearTrapActivated
+  - vas
+  - resetfloor
+  - hanglock
+  - planka
+  - safekey
+  - hanglockkey
+  - exitkey
+  - safedoor
+  - microdoor
+  - dpadlock
+  - dpadlockCode
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - 
+  - 
+  - Player
+  - Door
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
