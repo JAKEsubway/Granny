@@ -43,7 +43,7 @@ jobs:
         run: |
           rm -f work/lic.ulf
           mkdir /tmp/o && cd /tmp/o && git init -q -b granny10-arm64-out
-          cp $GITHUB_WORKSPACE/work/unity.log $GITHUB_WORKSPACE/work/env.txt . 2>/dev/null
+          cp $GITHUB_WORKSPACE/work/unity.log $GITHUB_WORKSPACE/work/env.txt . 2>/dev/null || true
           grep -nE "error CS|Error|Exception|\[BuildArm64\]|EXIT=" unity.log | head -400 > errors.txt || true
           git config user.name "github-actions" && git config user.email "actions@github.com"
           git add -A && git commit -qm "build log run ${{ github.run_number }}"
