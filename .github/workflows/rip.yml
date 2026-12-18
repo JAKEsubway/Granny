@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [granny10-arm64]
-    paths: ['.github/rip.trigger', '.github/workflows/rip.yml']
+    paths: ['.github/rip.trigger', '.github/workflows/rip.yml', 'build/rip.sh']
 permissions:
   contents: write
 jobs:
@@ -11,43 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Get AssetRipper
+      - name: Rip
         env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash build/rip.sh > /tmp/run.log 2>&1 || true
+      - name: Push result + log to granny10-arm64-rip
         run: |
-          gh release download -R AssetRipper/AssetRipper -p '*linux_x64*' -D /tmp/ar
-          cd /tmp/ar && unzip -q *.zip && ls -la
-          chmod +x /tmp/ar/AssetRipper.GUI.Free || true
-      - name: Export
-        run: |
-          mkdir -p /tmp/out
-          cd /tmp/ar && (./AssetRipper.GUI.Free --headless --port 8999 > /tmp/ar.log 2>&1 &)
-          for i in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8999/ && break; sleep 2; done
-          curl -s -X POST http://127.0.0.1:8999/Settings/Update \
-            -F ScriptExportMode=DllExportWithRenaming -F EnableStaticMeshSeparation=true \
-            -F PreferOriginalTextureExtension=true -o /dev/null -w "settings %{http_code}\n"
-          curl -s -X POST http://127.0.0.1:8999/LoadFile -F Path=$GITHUB_WORKSPACE/source/v1_0_Granny.apk -o /dev/null -w "load %{http_code}\n" --max-time 3000
-          curl -s -X POST http://127.0.0.1:8999/Export/UnityProject -F Path=/tmp/out -o /dev/null -w "export %{http_code}\n" --max-time 5000
-          ls /tmp/out; du -sh /tmp/out/*
-      - name: Decompiled C# for reference
-        run: |
-          dotnet tool install -g ilspycmd || true
-          export PATH="$PATH:$HOME/.dotnet/tools"
-          mkdir -p /tmp/ref
-          unzip -q -o source/v1_0_Granny.apk 'assets/bin/Data/Managed/*' -d /tmp/apk
-          for d in Assembly-UnityScript Assembly-CSharp Assembly-CSharp-firstpass Assembly-UnityScript-firstpass; do
-            ilspycmd -p -o /tmp/ref/$d /tmp/apk/assets/bin/Data/Managed/$d.dll -r /tmp/apk/assets/bin/Data/Managed || echo "ilspy failed $d"
-          done
-      - name: Push to rip branch
-        run: |
-          P=$(find /tmp/out -maxdepth 2 -type d -name ExportedProject | head -1)
-          mkdir /tmp/rip && cd /tmp/rip && git init -q -b granny10-arm64-rip
-          cp -r "$P" Project
-          cp -r /tmp/ref DecompiledReference
-          cp /tmp/ar.log . ; find /tmp/ar -name '*.log' -exec cp {} . \; || true
-          find . -type f -size +95M -print -delete
+          mkdir -p /tmp/rip && cd /tmp/rip
+          [ -d .git ] || git init -q -b granny10-arm64-rip
+          cp /tmp/run.log .
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A && git commit -qm "AssetRipper export of Granny 1.0 APK"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" granny10-arm64-rip
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: logs, path: /tmp/ar.log }
+          git add -A && git commit -qm "AssetRipper export of Granny 1.0 APK (run ${{ github.run_number }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:granny10-arm64-rip
