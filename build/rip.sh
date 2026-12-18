@@ -13,10 +13,10 @@ UP=0
 for i in $(seq 90); do curl -s -o /dev/null http://127.0.0.1:8999/ && UP=1 && break; sleep 2; done
 echo "server up=$UP"; cat /tmp/ar.log | head -50
 B=http://127.0.0.1:8999
-curl -s -X POST $B/Settings/Update -F ScriptExportMode=DllExportWithRenaming -F EnableStaticMeshSeparation=on -F PreferOriginalTextureExtension=on -o /dev/null -w "settings %{http_code}\n"
-curl -s -X POST $B/LoadFile -F Path=$W/source/v1_0_Granny.apk -o /dev/null -w "load %{http_code}\n" --max-time 3000
+curl -s -X POST $B/Settings/Update -d ScriptExportMode=DllExportWithRenaming -d EnableStaticMeshSeparation=on -d PreferOriginalTextureExtension=on -o /dev/null -w "settings %{http_code}\n"
+curl -s -X POST $B/LoadFile --data-urlencode Path=$W/source/v1_0_Granny.apk -o /dev/null -w "load %{http_code}\n" --max-time 3000
 mkdir -p /tmp/out
-curl -s -X POST $B/Export/UnityProject -F Path=/tmp/out -o /dev/null -w "export %{http_code}\n" --max-time 5000
+curl -s -X POST $B/Export/UnityProject --data-urlencode Path=/tmp/out -o /dev/null -w "export %{http_code}\n" --max-time 5000
 find /tmp/out -maxdepth 3 | head -30; du -sh /tmp/out
 
 dotnet tool install -g ilspycmd
